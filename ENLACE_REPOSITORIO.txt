@@ -1,6 +1,1 @@
-GA7-220501096-AA5-EV03
-Richard Medina - ADSO - Ficha 3186644
-Enlace del repositorio: PENDIENTE DE PUBLICACIÓN
-
-Publicar el proyecto y agregar el enlace real antes de entregar.
-Nombre sugerido: SistemaCitasAPI
+﻿https://github.com/richardphxx/SistemaCitasAPI
