@@ -1,0 +1,57 @@
+@base = http://127.0.0.1:3002
+@fecha = 2026-12-23
+@idCita = 1
+
+### Disponibilidad
+GET {{base}}/
+
+### Ingreso del paciente de ejemplo; el cliente REST debe conservar la cookie
+POST {{base}}/api/sesion
+Content-Type: application/json
+
+{"correo":"demo@correo.com","clave":"Demo1234"}
+
+### Especialidades
+GET {{base}}/api/especialidades
+
+### Médicos
+GET {{base}}/api/medicos
+
+### Disponibilidad; actualizar fecha por una futura
+GET {{base}}/api/horarios?idMedico=1&fecha={{fecha}}
+
+### Agendar
+POST {{base}}/api/citas
+Content-Type: application/json
+
+{"idMedico":1,"fecha":"{{fecha}}","hora":"09:00","motivo":"Consulta ficticia"}
+
+### Consultar
+GET {{base}}/api/citas
+
+### Reprogramar; actualizar idCita con el ID devuelto al agendar
+PUT {{base}}/api/citas/{{idCita}}
+Content-Type: application/json
+
+{"idMedico":1,"fecha":"{{fecha}}","hora":"10:00","motivo":"Consulta ficticia"}
+
+### Cancelar
+PATCH {{base}}/api/citas/{{idCita}}/cancelar
+
+### Medicamentos del paciente
+GET {{base}}/api/medicamentos
+
+### Cierre de sesión
+DELETE {{base}}/api/sesion
+
+### Ingreso del médico autorizado
+POST {{base}}/api/sesion
+Content-Type: application/json
+
+{"correo":"medico@correo.com","clave":"Medico1234"}
+
+### Pacientes autorizados
+GET {{base}}/api/pacientes
+
+### Consulta de medicamentos por médico
+GET {{base}}/api/pacientes/1/medicamentos
